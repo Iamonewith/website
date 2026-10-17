@@ -1,0 +1,605 @@
+---
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About Kristie Lea — i am ONE with</title>
+    <meta name="description" content="Meet Kristie Lea — healer, intuitive reader, and the heart behind i am ONE with. Helping you reconnect with your intuition and come home to yourself." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+      :root {
+        --navy:    #1a3a5c;
+        --teal:    #3d9e96;
+        --gold:    #c9a227;
+        --crimson: #bf3a6b;
+        --white:   #ffffff;
+        --cream:   #f7f6f4;
+        --muted:   #7a7a7a;
+        --border:  #e4e0da;
+        --display: 'Cormorant Garamond', Georgia, serif;
+        --body:    'Inter', system-ui, sans-serif;
+      }
+
+      html { scroll-behavior: smooth; }
+      body { background: var(--white); color: #1a1a1a; font-family: var(--body); }
+      img  { display: block; max-width: 100%; }
+      a    { text-decoration: none; color: inherit; }
+
+      /* ── ANNOUNCEMENT BAR ─────────────────────────────────── */
+      .announcement {
+        background: var(--navy);
+        color: var(--white);
+        text-align: center;
+        font-size: 0.8rem;
+        letter-spacing: 0.08em;
+        padding: 0.5rem 1rem;
+        font-family: var(--body);
+      }
+      .announcement a { color: var(--gold); text-decoration: underline; }
+
+      /* ── NAV ──────────────────────────────────────────────── */
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: var(--white);
+        border-bottom: 1px solid var(--border);
+        padding: 0 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 72px;
+        gap: 1rem;
+      }
+      .nav-logo img { height: 56px; width: auto; max-width: 180px; object-fit: contain; }
+      .nav-links {
+        display: flex;
+        gap: 0;
+        list-style: none;
+        height: 100%;
+      }
+      .nav-links > li { position: relative; display: flex; align-items: center; }
+      .nav-links > li > a {
+        padding: 0 0.65rem;
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--navy);
+        height: 100%;
+        display: flex;
+        align-items: center;
+        transition: color 0.2s;
+        white-space: nowrap;
+      }
+      .nav-links > li > a:hover,
+      .nav-links > li > a.active { color: var(--teal); }
+      .nav-cta {
+        background: var(--teal);
+        color: var(--white) !important;
+        padding: 0.55rem 1.5rem !important;
+        border-radius: 2px;
+        font-size: 0.78rem !important;
+        letter-spacing: 0.1em;
+        font-weight: 500 !important;
+        transition: background 0.2s !important;
+      }
+      .nav-cta:hover { background: var(--navy) !important; color: var(--white) !important; }
+
+      /* ── PAGE HERO ─────────────────────────────────────────── */
+      .page-hero {
+        background: linear-gradient(160deg, var(--navy) 0%, #234d70 45%, #2d6e6a 80%, var(--teal) 100%);
+        text-align: center;
+        padding: 6rem 2rem 5rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .page-hero-pattern {
+        position: absolute;
+        inset: 0;
+        opacity: 0.06;
+        background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0);
+        background-size: 40px 40px;
+      }
+      .page-hero-content { position: relative; z-index: 2; }
+      .page-hero .eyebrow {
+        font-family: var(--body);
+        font-size: 0.75rem;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 1.25rem;
+      }
+      .page-hero h1 {
+        font-family: var(--display);
+        font-size: clamp(2.5rem, 5vw, 4.5rem);
+        font-weight: 300;
+        color: var(--white);
+        margin-bottom: 1.25rem;
+        line-height: 1.1;
+      }
+      .page-hero h1 em { font-style: italic; color: #a8ddd9; }
+      .page-hero p {
+        font-size: 1.05rem;
+        color: rgba(255,255,255,0.8);
+        max-width: 560px;
+        margin: 0 auto;
+        line-height: 1.7;
+        font-weight: 300;
+      }
+
+      /* ── STORY ─────────────────────────────────────────────── */
+      .story {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 6rem 2rem 4rem;
+      }
+      .story .eyebrow {
+        font-size: 0.72rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--teal);
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+        text-align: center;
+      }
+      .story h2 {
+        font-family: var(--display);
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 300;
+        color: var(--navy);
+        line-height: 1.2;
+        margin-bottom: 2.5rem;
+        text-align: center;
+      }
+      .story h2 em { font-style: italic; color: var(--teal); }
+      .story p {
+        font-size: 1.08rem;
+        color: #3a3a3a;
+        line-height: 1.95;
+        font-weight: 300;
+        margin-bottom: 1.5rem;
+      }
+      .story p.lead {
+        font-family: var(--display);
+        font-size: 1.6rem;
+        font-style: italic;
+        color: var(--navy);
+        line-height: 1.5;
+        margin-bottom: 2rem;
+      }
+      .story p em { color: var(--teal); font-style: italic; }
+      .story .signature {
+        font-family: var(--display);
+        font-size: 1.6rem;
+        font-style: italic;
+        color: var(--navy);
+        margin-top: 2.5rem;
+      }
+
+      /* ── APPROACH ──────────────────────────────────────────── */
+      .approach {
+        background: var(--cream);
+        border-top: 1px solid var(--border);
+        padding: 6rem 2rem;
+      }
+      .approach-inner { max-width: 760px; margin: 0 auto; }
+      .approach .section-header { text-align: center; margin-bottom: 3.5rem; }
+      .approach .eyebrow {
+        font-size: 0.72rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--teal);
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+      }
+      .approach .section-header h2 {
+        font-family: var(--display);
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 300;
+        color: var(--navy);
+        line-height: 1.2;
+      }
+      .approach .section-header h2 em { font-style: italic; color: var(--teal); }
+      .approach-block { margin-bottom: 3rem; }
+      .approach-block:last-child { margin-bottom: 0; }
+      .approach-block h3 {
+        font-family: var(--display);
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        font-weight: 400;
+        color: var(--navy);
+        line-height: 1.3;
+        margin-bottom: 1.25rem;
+      }
+      .approach-block h3 em { font-style: italic; color: var(--teal); }
+      .approach-block p {
+        font-size: 1.05rem;
+        color: #3a3a3a;
+        line-height: 1.9;
+        font-weight: 300;
+        margin-bottom: 1.25rem;
+      }
+      .approach-block p:last-child { margin-bottom: 0; }
+      .approach-block p em { color: var(--teal); font-style: italic; }
+      .approach-retreat-note {
+        margin-top: 3.5rem;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--gold);
+        border-radius: 4px;
+        padding: 2rem 2.25rem;
+        text-align: center;
+      }
+      .approach-retreat-note .tag {
+        font-size: 0.7rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--gold);
+        font-weight: 600;
+        display: block;
+        margin-bottom: 0.6rem;
+      }
+      .approach-retreat-note p {
+        font-family: var(--display);
+        font-size: 1.35rem;
+        font-style: italic;
+        color: var(--navy);
+        line-height: 1.5;
+        font-weight: 300;
+      }
+
+      /* ── PULL QUOTE ────────────────────────────────────────── */
+      .pull-quote {
+        background: var(--cream);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: 5rem 2rem;
+        text-align: center;
+      }
+      .pull-quote p {
+        font-family: var(--display);
+        font-size: clamp(1.5rem, 3.5vw, 2.4rem);
+        font-weight: 300;
+        font-style: italic;
+        color: var(--navy);
+        line-height: 1.45;
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      .pull-quote p::before { content: '\201C'; color: var(--gold); }
+      .pull-quote p::after  { content: '\201D'; color: var(--gold); }
+
+      /* ── CREDENTIALS ───────────────────────────────────────── */
+      .credentials {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 6rem 2rem;
+      }
+      .credentials .section-header { text-align: center; margin-bottom: 3.5rem; }
+      .credentials .eyebrow {
+        font-size: 0.72rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--teal);
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+      }
+      .credentials h2 {
+        font-family: var(--display);
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 300;
+        color: var(--navy);
+        line-height: 1.2;
+      }
+      .credentials h2 em { font-style: italic; color: var(--teal); }
+      .cred-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+      @media (max-width: 768px) { .cred-grid { grid-template-columns: 1fr; } }
+      .cred-card {
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: 2rem 1.75rem;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        transition: box-shadow 0.25s, transform 0.25s;
+      }
+      .cred-card:hover {
+        box-shadow: 0 12px 40px rgba(26,58,92,0.1);
+        transform: translateY(-4px);
+      }
+      .cred-icon { font-size: 2.25rem; margin-bottom: 0.25rem; }
+      .cred-card h3 {
+        font-family: var(--display);
+        font-size: 1.3rem;
+        font-weight: 400;
+        color: var(--navy);
+        line-height: 1.3;
+      }
+      .cred-card p {
+        font-size: 0.875rem;
+        color: var(--muted);
+        line-height: 1.7;
+        font-weight: 300;
+      }
+
+      /* ── CTA STRIP ─────────────────────────────────────────── */
+      .cta-strip {
+        background: var(--gold);
+        padding: 5rem 2rem;
+        text-align: center;
+      }
+      .cta-strip h2 {
+        font-family: var(--display);
+        font-size: clamp(1.8rem, 4vw, 3rem);
+        font-weight: 300;
+        color: var(--white);
+        font-style: italic;
+        line-height: 1.35;
+        max-width: 680px;
+        margin: 0 auto 2rem;
+      }
+      .btn {
+        display: inline-block;
+        padding: 0.85rem 2.25rem;
+        font-size: 0.8rem;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        border-radius: 2px;
+        transition: all 0.2s;
+        background: var(--white);
+        color: var(--navy);
+      }
+      .btn:hover { background: var(--navy); color: var(--white); }
+
+      /* ── FOOTER ────────────────────────────────────────────── */
+      footer {
+        background: #0f2438;
+        color: rgba(255,255,255,0.6);
+        padding: 4rem 2rem 2rem;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 3rem;
+        max-width: 1200px;
+        margin: 0 auto 3rem;
+      }
+      @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 560px) { .footer-grid { grid-template-columns: 1fr; } }
+      .footer-brand img { height: 36px; width: auto; margin-bottom: 1rem; opacity: 0.85; filter: brightness(0) invert(1); }
+      .footer-brand p { font-size: 0.85rem; line-height: 1.75; font-weight: 300; max-width: 260px; }
+      .footer-col h4 {
+        font-size: 0.72rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--white);
+        margin-bottom: 1.25rem;
+        font-weight: 600;
+      }
+      .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+      .footer-col a { font-size: 0.85rem; transition: color 0.2s; }
+      .footer-col a:hover { color: var(--teal); }
+      .footer-bottom {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-size: 0.78rem;
+      }
+      .social-links { display: flex; gap: 1rem; }
+      .social-links a {
+        width: 34px; height: 34px;
+        border: 1px solid rgba(255,255,255,0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+        transition: all 0.2s;
+      }
+      .social-links a:hover { border-color: var(--teal); color: var(--teal); }
+      .trust-badges { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+      .trust-badges img { height: 64px; width: auto; opacity: 0.9; transition: opacity 0.2s; }
+      .trust-badges img:hover { opacity: 1; }
+    </style>
+  </head>
+  <body>
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement">
+      Retreat 2 Connect — Coming Soon
+    </div>
+
+    <!-- NAV -->
+    <nav>
+      <div class="nav-logo">
+        <a href="/"><img src="/logo.png" alt="i am ONE with" /></a>
+      </div>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/about" class="active">About</a></li>
+        <li><a href="/draw-your-card">Daily Angel Number</a></li>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#events">Events</a></li>
+        <li><a href="/watch-and-expand">Watch & Expand</a></li>
+        <li><a href="https://iamonewith.etsy.com" target="_blank" rel="noopener">Shop</a></li>
+        <li><a href="https://app.acuityscheduling.com/schedule/4762ed80" target="_blank" rel="noopener" class="nav-cta">Book Now</a></li>
+      </ul>
+    </nav>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="page-hero-pattern"></div>
+      <div class="page-hero-content">
+        <div class="eyebrow">Mind · Body · Spirit</div>
+        <h1>Meet <em>Kristie Lea</em></h1>
+        <p>Healer, intuitive reader, and the heart behind i am ONE with.</p>
+      </div>
+    </section>
+
+    <!-- STORY -->
+    <section class="story">
+      <div class="eyebrow">My Story</div>
+      <h2>Coming home to <em>myself</em></h2>
+
+      <p class="lead">There was a version of me who felt completely lost.</p>
+
+      <p>I had drifted far from myself — from my body, my intuition, my sense of who I was. Life looked fine on the outside. On the inside, I was running on empty, seeking something I couldn't name, pouring from a cup that had long since run dry.</p>
+
+      <p>The path back wasn't a quick fix. It was a slow, honest, sometimes uncomfortable return. It asked me to sit with myself instead of running from myself. To stop seeking answers outside and start trusting what was already within. To choose <em>soul first</em> — over and over — until that choice became who I am.</p>
+
+      <p>As I did, something shifted. My intuition returned. My body found its balance — not through force, but through care. I stopped seeking validation outside of me. I found my way home.</p>
+
+      <p>I had always been sensitive, always been intuitive. I simply needed to remember.</p>
+
+      <p>Today, I work with people who are somewhere on that same journey. People who feel disconnected, lost, or like something important is missing. My role isn't to fix you — it's to walk beside you as you remember who you already are.</p>
+
+      <p>You have one job when you come to Earth: to parent your own soul. If your cup is full, love overflows naturally.</p>
+
+      <p><em>i am ONE with</em> is where that remembering begins.</p>
+
+      <p class="signature">— Kristie Lea</p>
+    </section>
+
+    <!-- APPROACH -->
+    <section class="approach">
+      <div class="approach-inner">
+        <div class="section-header">
+          <div class="eyebrow">My Approach</div>
+          <h2>How I <em>work</em></h2>
+        </div>
+
+        <div class="approach-block">
+          <h3>Healing that begins with <em>safety</em></h3>
+          <p>In a Reiki session, everything begins with you feeling safe. When you feel safe, your nervous system can finally relax and your mind can switch off — and that's where the real work begins. Through gentle hand positioning, I become a conduit for universal Source energy, allowing it to flow through to you.</p>
+          <p>Everyone's experience is different. Some people see things, some feel things, some receive premonitions. Sometimes messages come through for you from my higher self. There's no right way to experience it — only your way.</p>
+        </div>
+
+        <div class="approach-block">
+          <h3>Disconnect to <em>reconnect</em></h3>
+          <p>So much of what pulls us away from ourselves is noise we don't even notice. The television — <em>tell-a-vision</em> — the endless scroll, the opinions of people and places, the curated version of ourselves we've built for the world to see. Our minds are being shaped and controlled in ways we rarely question.</p>
+          <p>To come home to who we truly are, we first have to disconnect. To step back from the noise, quiet the programming, and create space to hear our own inner voice again. This is why <em>retreat to connect</em> is the foundation of everything I do.</p>
+        </div>
+
+        <div class="approach-block">
+          <h3>Coming back into <em>alignment</em></h3>
+          <p>Most of us move through life showing the world a version of ourselves — the story, the mask. Often we don't even realise we're doing it, because our actions don't match the words we speak. We lie to ourselves when, deep down, we don't believe we're worthy as we are — hoping others will see us the way we want to be seen.</p>
+          <p>My work is about gently guiding you back into alignment, in a way that feels safe and supported. Because freedom comes when we accept ourselves first. And those who can't accept us as we are were never meant for us anyway.</p>
+          <p>And here is the magic: when we live in full alignment — no longer trying to manipulate or control outcomes, only speaking our truth — something shifts. When the people we engage with are speaking their truth too, our vibration naturally rises. We begin to move at a higher level of consciousness, where synchronicities multiply and life starts to feel like magic.</p>
+        </div>
+
+        <div class="approach-retreat-note">
+          <span class="tag">Coming Soon</span>
+          <p>Retreat to Connect — a sacred space to disconnect from everyday life and reconnect with your truest self.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PULL QUOTE -->
+    <section class="pull-quote">
+      <p>What is meant for you will never miss you. It may simply be waiting for you to come home.</p>
+    </section>
+
+    <!-- CREDENTIALS -->
+    <section class="credentials">
+      <div class="section-header">
+        <div class="eyebrow">Training & Certification</div>
+        <h2>Held with <em>care &amp; integrity</em></h2>
+      </div>
+      <div class="cred-grid">
+
+        <div class="cred-card">
+          <div class="cred-icon">🌿</div>
+          <h3>Reiki Level II Practitioner</h3>
+          <p>Usui Shiki Ryoho — Second Degree. Certified in the Usui System of Natural Healing.</p>
+        </div>
+
+        <div class="cred-card">
+          <div class="cred-icon">🔮</div>
+          <h3>The Psychic Path</h3>
+          <p>Certified in intuitive and psychic reading — guidance drawn from Source and the higher self.</p>
+        </div>
+
+        <div class="cred-card">
+          <div class="cred-icon">🛡️</div>
+          <h3>IICT Premier Member</h3>
+          <p>International Institute for Complementary Therapists — accredited and fully insured.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CTA STRIP -->
+    <section class="cta-strip">
+      <h2>Ready to come home to yourself?</h2>
+      <a href="https://app.acuityscheduling.com/schedule/4762ed80" target="_blank" rel="noopener" class="btn">Book a Session</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="/logo.png" alt="i am ONE with" />
+          <p>A space for wholeness, healing, and remembering who you truly are. Serving Sydney and beyond.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/about">About</a></li>
+            <li><a href="/#services">Services</a></li>
+            <li><a href="/#events">Events</a></li>
+            <li><a href="/watch-and-expand">Watch &amp; Expand</a></li>
+            <li><a href="https://iamonewith.etsy.com" target="_blank" rel="noopener">Shop</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="mailto:contact@iamonewith.com.au">Contact</a></li>
+            <li><a href="https://app.acuityscheduling.com/schedule/4762ed80" target="_blank" rel="noopener">Book a Session</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Cancellation Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 i am ONE with. All rights reserved.</div>
+        <div class="trust-badges">
+          <img src="/iict-member.png" alt="IICT Member — International Institute for Complementary Therapists" title="IICT Premier Member" />
+        </div>
+        <div class="social-links">
+          <a href="https://www.facebook.com/profile.php?id=61581735328994" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+          <a href="https://www.instagram.com/Iamonewith_" target="_blank" rel="noopener" aria-label="Instagram">ig</a>
+          <a href="https://www.tiktok.com/@Iamonewith_" target="_blank" rel="noopener" aria-label="TikTok">tt</a>
+          <a href="https://www.youtube.com/@iamONEwithSELF" target="_blank" rel="noopener" aria-label="YouTube">yt</a>
+          <a href="mailto:contact@iamonewith.com.au" aria-label="Email">✉</a>
+        </div>
+      </div>
+    </footer>
+
+  </body>
+</html>

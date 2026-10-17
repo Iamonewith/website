@@ -316,7 +316,15 @@
         align-items: center;
         justify-content: center;
         font-size: 2.5rem;
+        overflow: hidden;
       }
+      .service-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+      .service-card:hover .service-img img { transform: scale(1.04); }
       .service-body {
         padding: 1.5rem;
         flex: 1;
@@ -376,6 +384,14 @@
         font-size: 5rem;
         position: relative;
         overflow: hidden;
+      }
+      .feature-visual img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 1;
       }
       .feature-visual::before {
         content: '';
@@ -611,6 +627,117 @@
       }
       .dot.active { background: var(--gold); transform: scale(1.3); }
 
+      /* ── ESSENTIALS / AFFILIATES ─────────────────────────── */
+      .essentials {
+        padding: 6rem 2rem;
+        background: var(--cream);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+      .essentials-inner { max-width: 1200px; margin: 0 auto; }
+      .essentials-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-top: 3.5rem;
+      }
+      .affiliate-card-img {
+        width: 100%;
+        height: 220px;
+        border-radius: 3px 3px 0 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        overflow: hidden;
+        background: #0d1f35;
+      }
+      .affiliate-card-img img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.4s ease;
+      }
+      .affiliate-card:hover .affiliate-card-img img { transform: scale(1.04); }
+      .affiliate-card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        transition: box-shadow 0.25s, transform 0.25s;
+      }
+      .affiliate-card:hover {
+        box-shadow: 0 12px 40px rgba(26,58,92,0.1);
+        transform: translateY(-4px);
+      }
+      .affiliate-card-body {
+        padding: 1.75rem 2rem 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        flex: 1;
+      }
+      .affiliate-tag {
+        font-size: 0.68rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--teal);
+        font-weight: 600;
+      }
+      .affiliate-card h3 {
+        font-family: var(--display);
+        font-size: 1.5rem;
+        font-weight: 400;
+        color: var(--navy);
+        line-height: 1.2;
+      }
+      .affiliate-card p {
+        font-size: 0.875rem;
+        color: var(--muted);
+        line-height: 1.8;
+        font-weight: 300;
+        flex: 1;
+      }
+      .affiliate-discount {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: #fdf7e8;
+        border: 1px solid var(--gold);
+        border-radius: 3px;
+        padding: 0.5rem 0.85rem;
+        font-size: 0.8rem;
+        color: #8a6a0a;
+        font-weight: 500;
+      }
+      .affiliate-discount strong {
+        font-weight: 700;
+        letter-spacing: 0.05em;
+      }
+      .affiliate-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--teal);
+        margin-top: 0.25rem;
+        transition: gap 0.2s, color 0.2s;
+      }
+      .affiliate-cta:hover { gap: 0.8rem; color: var(--navy); }
+      .affiliate-cta::after { content: '→'; }
+      .essentials-note {
+        text-align: center;
+        margin-top: 2.5rem;
+        font-size: 0.82rem;
+        color: var(--muted);
+        font-style: italic;
+      }
+
       /* ── PHILOSOPHY STRIP ─────────────────────────────────── */
       .philosophy {
         background: var(--gold);
@@ -685,6 +812,21 @@
         transition: all 0.2s;
       }
       .social-links a:hover { border-color: var(--teal); color: var(--teal); }
+
+      /* ── TRUST BADGES ─────────────────────────────────────── */
+      .trust-badges {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+      }
+      .trust-badges img {
+        height: 64px;
+        width: auto;
+        opacity: 0.9;
+        transition: opacity 0.2s;
+      }
+      .trust-badges img:hover { opacity: 1; }
     </style>
   </head>
   <body>
@@ -700,36 +842,15 @@
         <a href="/"><img src="/logo.png" alt="i am ONE with" /></a>
       </div>
       <ul class="nav-links">
-        <li><a href="#">Home</a></li>
-        <li>
-          <a href="#" class="has-drop">About</a>
-          <div class="dropdown">
-            <a href="#">Our Story</a>
-            <a href="#">Our Philosophy</a>
-            <a href="#">Meet the Team</a>
-          </div>
-        </li>
-        <li>
-          <a href="#" class="has-drop">Programs</a>
-          <div class="dropdown">
-            <a href="#">1:1 Coaching</a>
-            <a href="#">Group Circles</a>
-            <a href="#">Online Courses</a>
-          </div>
-        </li>
-        <li>
-          <a href="#" class="has-drop">Services</a>
-          <div class="dropdown">
-            <a href="#">Energy Healing</a>
-            <a href="#">Breathwork</a>
-            <a href="#">Sound Therapy</a>
-            <a href="#">Teen Wellbeing</a>
-          </div>
-        </li>
-        <li><a href="#">Events</a></li>
-        <li><a href="#">Blog</a></li>
-        <li><a href="#">Contact</a></li>
-        <li><a href="#" class="nav-cta">Book Now</a></li>
+        <li><a href="/">Home</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/draw-your-card">Daily Angel Number</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="/watch-and-expand">Watch & Expand</a></li>
+        <li><a href="https://iamonewith.etsy.com" target="_blank" rel="noopener">Shop</a></li>
+        <li><a href="mailto:contact@iamonewith.com.au">Contact</a></li>
+        <li><a href="https://app.acuityscheduling.com/schedule/4762ed80" target="_blank" rel="noopener" class="nav-cta">Book Now</a></li>
       </ul>
     </nav>
 
@@ -737,12 +858,12 @@
     <section class="hero">
       <div class="hero-pattern"></div>
       <div class="hero-content">
-        <div class="hero-eyebrow">Wholeness · Presence · Transformation</div>
-        <h1>You are already<br /><em>whole</em></h1>
-        <p>At i am ONE with, we help you remember what you've always known — that true wellness is not something you find, but something you return to.</p>
+        <div class="hero-eyebrow">Speak your truth · Live in alignment</div>
+        <h1>Come home to<br /><em>yourself</em></h1>
+        <p>When we quiet the noise and speak only our truth, we rise into alignment — and life begins to move with more synchronicity, more magic. Through intuitive Reiki and energy work, I'll walk beside you on the way home.</p>
         <div class="hero-buttons">
-          <a href="#" class="btn btn-light">Explore Our Offerings</a>
-          <a href="#" class="btn btn-outline">Book a Session</a>
+          <a href="#services" class="btn btn-light">Explore Our Offerings</a>
+          <a href="https://app.acuityscheduling.com/schedule/4762ed80" target="_blank" rel="noopener" class="btn btn-outline">Book a Session</a>
         </div>
       </div>
       <div class="hero-scroll">Scroll</div>
@@ -757,7 +878,7 @@
     </section>
 
     <!-- SERVICES -->
-    <section class="services">
+    <section class="services" id="services">
       <div class="section-header">
         <div class="eyebrow">What We Offer</div>
         <h2>Pathways to <em>wholeness</em></h2>
@@ -766,7 +887,7 @@
       <div class="services-grid">
 
         <div class="service-card">
-          <div class="service-img" style="background:linear-gradient(135deg,#edf3f8,#c5d8e8);">✨</div>
+          <div class="service-img"><img src="/images/reiki-hands.jpg" alt="Chakra-coloured healing stones in a sacred mandala — intuitive Reiki" /></div>
           <div class="service-body">
             <div class="service-tag">Energy Work</div>
             <h3>Intuitive Reiki</h3>
@@ -776,7 +897,7 @@
         </div>
 
         <div class="service-card">
-          <div class="service-img" style="background:linear-gradient(135deg,#faeef4,#e8b8cc);">🔮</div>
+          <div class="service-img"><img src="/images/psychic-readings.jpg" alt="Tarot cards on a celestial moon-phase cloth — psychic readings" /></div>
           <div class="service-body">
             <div class="service-tag">Intuitive Guidance</div>
             <h3>Psychic Readings</h3>
@@ -786,7 +907,7 @@
         </div>
 
         <div class="service-card">
-          <div class="service-img" style="background:linear-gradient(135deg,#e8f6f5,#c5e8e5);">🌿</div>
+          <div class="service-img"><img src="/images/coaching.jpg" alt="A figure sitting in stillness on a misty shore — coaching" /></div>
           <div class="service-body">
             <div class="service-tag">1:1 Journey</div>
             <h3>Coaching</h3>
@@ -802,25 +923,25 @@
     <!-- SPLIT FEATURE -->
     <section class="feature-split">
       <div class="feature-visual">
-        <span class="feature-visual-icon">🧘</span>
+        <img src="/images/approach.jpg" alt="Meditating by the sea — disconnect to reconnect" />
       </div>
       <div class="feature-text">
-        <div class="eyebrow">Our Approach</div>
-        <h2>Healing that honours the <em>whole</em> of you</h2>
-        <p>We don't believe in quick fixes or one-size-fits-all solutions. We believe in you — your wisdom, your capacity, your timing. Our role is simply to walk beside you.</p>
+        <div class="eyebrow">My Approach</div>
+        <h2>Disconnect to <em>reconnect</em></h2>
+        <p>So much of what pulls us away from ourselves is noise we don't even notice — the television, the endless scroll, the curated version of ourselves we've built for the world to see. To come home to who we truly are, we first have to step back from the noise and create space to hear our own inner voice again.</p>
+        <p>This is why <em style="color:var(--teal);font-style:italic;">retreat to connect</em> is the foundation of everything I do.</p>
         <ul class="feature-list">
-          <li>Trauma-informed and evidence-based practice</li>
-          <li>Honouring body, mind, emotion & spirit equally</li>
-          <li>Indigenous and ancestral wisdom integrated with care</li>
-          <li>Safe, grounded containers for deep work</li>
-          <li>Long-term wellbeing, not just symptom relief</li>
+          <li>A safe, judgment-free space to soften and relax</li>
+          <li>Channelled Source energy through intuitive Reiki</li>
+          <li>Intuitive messages &amp; guidance for your path</li>
+          <li>Gentle support back into alignment with yourself</li>
         </ul>
-        <a href="#" class="btn" style="background:var(--navy);color:#fff;align-self:flex-start;margin-top:0.5rem;">About Our Philosophy</a>
+        <a href="/about" class="btn" style="background:var(--navy);color:#fff;align-self:flex-start;margin-top:0.5rem;">My Approach</a>
       </div>
     </section>
 
     <!-- EVENTS -->
-    <section class="events">
+    <section class="events" id="events">
       <div class="section-header">
         <div class="eyebrow">Upcoming</div>
         <h2>Events & <em>Gatherings</em></h2>
@@ -835,10 +956,42 @@
     </section>
 
 
+    <!-- MIND BODY SOUL ESSENTIALS -->
+    <section class="essentials">
+      <div class="essentials-inner">
+        <div class="section-header">
+          <div class="eyebrow">Trusted & Loved</div>
+          <h2>Mind, Body & Soul <em>Essentials</em></h2>
+          <p>Every brand here carries my personal energy and endorsement. If i am ONE with it, I believe in it — and I want you to have access to it too.</p>
+        </div>
+        <div class="essentials-grid">
+
+          <div class="affiliate-card">
+            <div class="affiliate-card-img">
+              <img src="https://ritualoils.co/cdn/shop/products/N4HxcfjQ_5_300x.jpg?v=1668993112" alt="Ritual Oils bottle" />
+              <img src="https://ritualoils.co/cdn/shop/files/FLOWERS_BUNDLE_2-01_1_300x.jpg?v=1740582658" alt="Blue Lotus Flowers" />
+              <img src="https://ritualoils.co/cdn/shop/files/CACAO_SINGLE_2_V2_300x.png?v=1739502505" alt="Ceremonial Cacao" />
+            </div>
+            <div class="affiliate-card-body">
+              <div class="affiliate-tag">Aromatherapy · Blue Lotus · Ceremonial Cacao</div>
+              <h3>Ritual Oils</h3>
+              <p>Sacred products crafted to support your energy, intention, and healing — from moringa oil infused with Blue Lotus Absolute, to ceremonial cacao, dried lotus flowers, and rose quartz tools. These have become a true part of my practice.</p>
+              <div class="affiliate-discount">
+                Use code <strong>IAMONEWITH</strong> for 10% off your order
+              </div>
+              <a href="https://ritualoils.co/discount/IAMONEWITH" class="affiliate-cta" target="_blank" rel="noopener">Shop Ritual Oils</a>
+            </div>
+          </div>
+
+        </div>
+        <p class="essentials-note">✦ Affiliate links — I may earn a small commission at no extra cost to you. I only share what I truly use and believe in.</p>
+      </div>
+    </section>
+
     <!-- PHILOSOPHY STRIP -->
     <section class="philosophy">
       <h2>"The wound is the place where the Light enters you."<br /><small style="font-size:0.55em;font-style:normal;opacity:0.85;">— Rumi</small></h2>
-      <a href="#" class="btn">Begin Your Journey</a>
+      <a href="https://app.acuityscheduling.com/schedule/4762ed80" target="_blank" rel="noopener" class="btn">Begin Your Journey</a>
     </section>
 
     <!-- FOOTER -->
@@ -851,20 +1004,18 @@
         <div class="footer-col">
           <h4>Explore</h4>
           <ul>
-            <li><a href="#">About Us</a></li>
-            <li><a href="#">Services</a></li>
-            <li><a href="#">Programs</a></li>
-            <li><a href="#">Retreats</a></li>
-            <li><a href="#">Events</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="/watch-and-expand">Watch &amp; Expand</a></li>
+            <li><a href="https://iamonewith.etsy.com" target="_blank" rel="noopener">Shop</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>Support</h4>
           <ul>
-            <li><a href="#">Contact</a></li>
-            <li><a href="#">FAQs</a></li>
-            <li><a href="#">Gift Cards</a></li>
-            <li><a href="#">Blog</a></li>
+            <li><a href="mailto:contact@iamonewith.com.au">Contact</a></li>
+            <li><a href="https://app.acuityscheduling.com/schedule/4762ed80" target="_blank" rel="noopener">Book a Session</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -878,10 +1029,15 @@
       </div>
       <div class="footer-bottom">
         <div>© 2026 i am ONE with. All rights reserved.</div>
+        <div class="trust-badges">
+          <img src="/iict-member.png" alt="IICT Member — International Institute for Complementary Therapists" title="IICT Premier Member" />
+        </div>
         <div class="social-links">
-          <a href="#" aria-label="Facebook">f</a>
-          <a href="#" aria-label="Instagram">ig</a>
-          <a href="#" aria-label="Email">✉</a>
+          <a href="https://www.facebook.com/profile.php?id=61581735328994" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+          <a href="https://www.instagram.com/Iamonewith_" target="_blank" rel="noopener" aria-label="Instagram">ig</a>
+          <a href="https://www.tiktok.com/@Iamonewith_" target="_blank" rel="noopener" aria-label="TikTok">tt</a>
+          <a href="https://www.youtube.com/@iamONEwithSELF" target="_blank" rel="noopener" aria-label="YouTube">yt</a>
+          <a href="mailto:contact@iamonewith.com.au" aria-label="Email">✉</a>
         </div>
       </div>
     </footer>

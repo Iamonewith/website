@@ -1,0 +1,192 @@
+---
+const cards = ["000","0000","111","222","333","444","555","666","777","888","999","1010","1111","1212","1234","1313","1414","2222","3333","4444"];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daily Angel Number — i am ONE with</title>
+    <meta name="description" content="Take a breath, set an intention, and reveal your daily angel number. A little message from the Universe, whenever you need one." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      :root {
+        --navy:#1a3a5c; --teal:#3d9e96; --gold:#c9a227; --crimson:#bf3a6b;
+        --white:#fff; --cream:#f7f6f4; --muted:#7a7a7a; --border:#e4e0da;
+        --display:'Cormorant Garamond',Georgia,serif; --body:'Inter',system-ui,sans-serif;
+      }
+      html { scroll-behavior:smooth; }
+      body { background:var(--white); color:#1a1a1a; font-family:var(--body); }
+      img { display:block; max-width:100%; }
+      a { text-decoration:none; color:inherit; }
+
+      .announcement { background:var(--navy); color:var(--white); text-align:center; font-size:.8rem; letter-spacing:.08em; padding:.5rem 1rem; }
+      nav { position:sticky; top:0; z-index:100; background:var(--white); border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; padding:0 1.5rem; height:72px; gap:1rem; }
+      .nav-logo img { height:56px; width:auto; max-width:180px; object-fit:contain; }
+      .nav-links { display:flex; gap:0; list-style:none; height:100%; }
+      .nav-links > li { display:flex; align-items:center; }
+      .nav-links > li > a { padding:0 .65rem; font-size:.72rem; font-weight:500; letter-spacing:.08em; text-transform:uppercase; color:var(--navy); height:100%; display:flex; align-items:center; transition:color .2s; white-space:nowrap; }
+      .nav-links > li > a:hover, .nav-links > li > a.active { color:var(--teal); }
+      .nav-cta { background:var(--teal); color:var(--white)!important; padding:.55rem 1.5rem!important; border-radius:2px; font-size:.78rem!important; letter-spacing:.1em; font-weight:500!important; }
+      .nav-cta:hover { background:var(--navy)!important; }
+
+      /* DRAW SECTION */
+      .draw {
+        min-height:calc(100vh - 72px - 33px);
+        background:linear-gradient(160deg, #0f1e32 0%, #1a3a5c 45%, #2d6e6a 100%);
+        position:relative; overflow:hidden;
+        display:flex; flex-direction:column; align-items:center; justify-content:center;
+        text-align:center; padding:3.5rem 1.5rem 4rem;
+      }
+      .draw-pattern { position:absolute; inset:0; opacity:.06; background-image:radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size:40px 40px; }
+      .draw-inner { position:relative; z-index:2; width:100%; max-width:520px; }
+      .eyebrow { font-size:.72rem; letter-spacing:.25em; text-transform:uppercase; color:var(--gold); margin-bottom:1rem; }
+      .draw h1 { font-family:var(--display); font-size:clamp(2.4rem,6vw,3.6rem); font-weight:300; color:var(--white); line-height:1.1; margin-bottom:1rem; }
+      .draw h1 em { font-style:italic; color:#a8ddd9; }
+      .draw .intro { color:rgba(255,255,255,.8); font-weight:300; line-height:1.7; max-width:420px; margin:0 auto 2.5rem; font-size:1rem; }
+
+      /* CARD STAGE */
+      .stage { position:relative; width:min(78vw,330px); aspect-ratio:1/1; margin:0 auto 2rem; }
+      .card-face, .card-back {
+        position:absolute; inset:0; border-radius:16px; overflow:hidden;
+        box-shadow:0 18px 50px rgba(0,0,0,.4); backface-visibility:hidden;
+      }
+      .card-back {
+        background:radial-gradient(circle at 50% 42%, #2d6e6a 0%, #1a3a5c 70%);
+        border:1px solid rgba(201,162,39,.4);
+        display:flex; align-items:center; justify-content:center;
+        cursor:pointer; transition:transform .25s ease, box-shadow .25s;
+      }
+      .card-back:hover { transform:translateY(-4px); box-shadow:0 24px 60px rgba(0,0,0,.5); }
+      .card-back .sun { color:var(--gold); }
+      .card-face img { width:100%; height:100%; object-fit:cover; }
+      .card-face { opacity:0; transform:scale(.96); transition:opacity .5s ease, transform .5s ease; pointer-events:none; }
+      .stage.revealed .card-face { opacity:1; transform:scale(1); }
+      .stage.revealed .card-back { opacity:0; pointer-events:none; transition:opacity .4s; }
+      .stage.shuffling .card-back { animation:pulse .35s ease-in-out infinite; }
+      @keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(.97);} }
+
+      .btn {
+        display:inline-block; padding:.9rem 2.4rem; font-size:.8rem; font-weight:500;
+        letter-spacing:.12em; text-transform:uppercase; border-radius:2px; cursor:pointer;
+        border:none; transition:all .2s; font-family:var(--body);
+        background:var(--white); color:var(--navy);
+      }
+      .btn:hover { background:var(--gold); color:var(--white); }
+      .btn-outline { background:transparent; border:1.5px solid rgba(255,255,255,.5); color:var(--white); }
+      .btn-outline:hover { background:rgba(255,255,255,.12); border-color:#fff; color:#fff; }
+      .prompt { color:rgba(255,255,255,.7); font-style:italic; font-family:var(--display); font-size:1.25rem; margin-bottom:1.6rem; min-height:1.5em; }
+      .actions { display:flex; gap:.8rem; justify-content:center; flex-wrap:wrap; margin-top:.5rem; }
+      .post-cta { margin-top:2.2rem; display:none; }
+      .stage.revealed ~ .post-cta { display:block; }
+      .post-cta p { color:rgba(255,255,255,.75); font-size:.95rem; line-height:1.7; margin-bottom:1rem; font-weight:300; }
+
+      footer { background:#0f2438; color:rgba(255,255,255,.6); text-align:center; padding:2rem; font-size:.8rem; }
+      footer a { color:var(--gold); }
+    </style>
+  </head>
+  <body>
+    <div class="announcement">Retreat 2 Connect — Coming Soon</div>
+
+    <nav>
+      <a href="/" class="nav-logo"><img src="/logo.png" alt="i am ONE with" /></a>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/draw-your-card" class="active">Daily Angel Number</a></li>
+        <li><a href="/watch-and-expand">Watch &amp; Expand</a></li>
+        <li><a href="https://iamonewith.etsy.com" target="_blank" rel="noopener">Shop</a></li>
+        <li><a href="https://app.acuityscheduling.com/schedule/4762ed80" target="_blank" rel="noopener" class="nav-cta">Book Now</a></li>
+      </ul>
+    </nav>
+
+    <section class="draw">
+      <div class="draw-pattern"></div>
+      <div class="draw-inner">
+        <div class="eyebrow">A message from the Universe</div>
+        <h1>Your daily <em>angel number</em></h1>
+        <p class="intro">Take a breath. Set an intention or simply ask, “What do I need to know today?” When you feel ready, tap the card.</p>
+
+        <p class="prompt" id="prompt">Tap to reveal your number</p>
+
+        <div class="stage" id="stage">
+          <div class="card-back" id="cardBack" role="button" tabindex="0" aria-label="Draw your card">
+            <svg class="sun" width="120" height="120" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="60" cy="60" r="26"/><circle cx="60" cy="60" r="4" fill="currentColor" stroke="none"/>
+              <g stroke-linecap="round">
+                <line x1="60" y1="14" x2="60" y2="2"/><line x1="60" y1="118" x2="60" y2="106"/>
+                <line x1="14" y1="60" x2="2" y2="60"/><line x1="118" y1="60" x2="106" y2="60"/>
+                <line x1="27" y1="27" x2="19" y2="19"/><line x1="101" y1="101" x2="93" y2="93"/>
+                <line x1="93" y1="27" x2="101" y2="19"/><line x1="19" y1="101" x2="27" y2="93"/>
+              </g>
+            </svg>
+          </div>
+          <div class="card-face"><img id="cardImg" src="" alt="Your angel card" /></div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="drawBtn">Reveal my number</button>
+          <button class="btn btn-outline" id="againBtn" style="display:none;">Draw again</button>
+        </div>
+
+        <div class="post-cta" id="postCta">
+          <p>This is the message meant for you today. 🤍<br/>Ready to go deeper? A reading with me opens the full conversation with your higher self.</p>
+          <a href="https://app.acuityscheduling.com/schedule/4762ed80" target="_blank" rel="noopener" class="btn">Book a Reading</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 i am ONE with · <a href="mailto:contact@iamonewith.com.au">contact@iamonewith.com.au</a></p>
+    </footer>
+
+    <script define:vars={{ cards }}>
+      const stage = document.getElementById('stage');
+      const back = document.getElementById('cardBack');
+      const img = document.getElementById('cardImg');
+      const prompt = document.getElementById('prompt');
+      const drawBtn = document.getElementById('drawBtn');
+      const againBtn = document.getElementById('againBtn');
+      let drawing = false;
+
+      function draw() {
+        if (drawing || stage.classList.contains('revealed')) return;
+        drawing = true;
+        prompt.textContent = 'The Universe is choosing…';
+        stage.classList.add('shuffling');
+        const pick = cards[Math.floor(Math.random() * cards.length)];
+        // preload then reveal
+        const tmp = new Image();
+        tmp.onload = () => {
+          setTimeout(() => {
+            img.src = tmp.src;
+            stage.classList.remove('shuffling');
+            stage.classList.add('revealed');
+            prompt.textContent = 'Your number 🤍';
+            drawBtn.style.display = 'none';
+            againBtn.style.display = 'inline-block';
+            drawing = false;
+          }, 1100);
+        };
+        tmp.src = `/angel-cards-web/${pick}.jpg`;
+      }
+
+      function again() {
+        stage.classList.remove('revealed');
+        prompt.textContent = 'Tap to reveal your number';
+        againBtn.style.display = 'none';
+        drawBtn.style.display = 'inline-block';
+        setTimeout(() => { img.src = ''; }, 400);
+      }
+
+      back.addEventListener('click', draw);
+      back.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); draw(); } });
+      drawBtn.addEventListener('click', draw);
+      againBtn.addEventListener('click', again);
+    </script>
+  </body>
+</html>

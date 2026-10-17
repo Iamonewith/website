@@ -18,6 +18,9 @@ pnpm-debug.log*
 .env.local
 .env.production
 
+# Wrangler local state
+.wrangler/state/
+
 # macOS-specific files
 .DS_Store
 
