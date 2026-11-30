@@ -130,20 +130,31 @@
         position: relative;
         height: 90vh;
         min-height: 580px;
-        background: linear-gradient(
-          160deg,
-          var(--navy) 0%,
-          #234d70 40%,
-          #2d6e6a 75%,
-          var(--teal) 100%
-        );
+        background:
+          linear-gradient(180deg, rgba(26,58,92,0.72) 0%, rgba(26,58,92,0.45) 45%, rgba(26,58,92,0.08) 85%),
+          url('/images/kristie/hero-sunrise.jpg') center top / cover no-repeat,
+          var(--navy);
         display: flex;
-        align-items: center;
+        align-items: flex-start;
         justify-content: center;
+        padding-top: clamp(3rem, 8vh, 6rem);
         text-align: center;
         overflow: hidden;
       }
+      @media (max-width: 768px) {
+        .hero {
+          height: auto;
+          min-height: 0;
+          padding-bottom: 420px;
+          background:
+            linear-gradient(180deg, var(--navy) 0, var(--navy) calc(100% - 600px), rgba(26,58,92,0.55) calc(100% - 460px), rgba(26,58,92,0) calc(100% - 320px)),
+            url('/images/kristie/hero-sunrise-mobile.jpg') 6% bottom / auto 600px no-repeat,
+            var(--navy);
+        }
+        .hero .hero-scroll { display: none; }
+      }
       .hero-pattern {
+        display: none;
         position: absolute;
         inset: 0;
         opacity: 0.06;

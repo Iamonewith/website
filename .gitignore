@@ -26,3 +26,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Photo previews and option sheets (working files, not part of the site)
+photo-options/
