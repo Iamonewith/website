@@ -137,9 +137,34 @@
 
       /* ── STORY ─────────────────────────────────────────────── */
       .story {
-        max-width: 720px;
+        max-width: 1120px;
         margin: 0 auto;
         padding: 6rem 2rem 4rem;
+      }
+      .story-body {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: clamp(2.5rem, 5vw, 4.5rem);
+        align-items: start;
+      }
+      .story-photo {
+        margin: 0;
+        position: sticky;
+        top: 6rem;
+      }
+      .story-photo img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        border-radius: 3px;
+      }
+      .story-text { max-width: 640px; }
+      @media (max-width: 820px) {
+        .story-body { grid-template-columns: 1fr; }
+        .story-photo { position: static; max-width: 420px; width: 100%; margin: 0 auto; }
+        .story-text { max-width: 720px; margin: 0 auto; }
       }
       .story .eyebrow {
         font-size: 0.72rem;
@@ -460,6 +485,11 @@
       <div class="eyebrow">My Story</div>
       <h2>Coming home to <em>myself</em></h2>
 
+      <div class="story-body">
+      <figure class="story-photo">
+        <img src="/images/kristie/about-story.jpg" alt="Kristie Lea by the ocean, eyes closed, hands in her hair" width="1000" height="1250" loading="lazy" />
+      </figure>
+      <div class="story-text">
       <p class="lead">There was a version of me who felt completely lost.</p>
 
       <p>I had drifted far from myself — from my body, my intuition, my sense of who I was. Life looked fine on the outside. On the inside, I was running on empty, seeking something I couldn't name, pouring from a cup that had long since run dry.</p>
@@ -477,6 +507,8 @@
       <p><em>i am ONE with</em> is where that remembering begins.</p>
 
       <p class="signature">— Kristie Lea</p>
+      </div>
+      </div>
     </section>
 
     <!-- APPROACH -->

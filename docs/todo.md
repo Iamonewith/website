@@ -8,6 +8,7 @@ _Last updated: 30 November 2026_
 - [x] New "Meet Kristie" section on the homepage: portrait 6129 (sharper twin of 6121) with a photo of the healing room (6132). Live
 - [x] "My Approach" section renamed **Retreat 2 Connect**, new words, floating photo (5943). Live
 - [x] Service cards: Reiki (6158), Psychic Readings (6586, no tipi), Coaching (6344). Live
+- [x] About page: photo 6604 beside Kristie's story (stays in view while scrolling on computers). Live
 
 ---
 
@@ -20,8 +21,7 @@ _Last updated: 30 November 2026_
 
 ## 2. Photos: Kristie to choose
 Option sheets are in `photo-options/` (A = Claude's recommendation).
-- [ ] About page: photo beside your story (`7-about-story.jpg`)
-- [ ] About page: a photo for each "How I work" section (optional)
+- [ ] About page: a photo for each "How I work" section (optional). Ideas: black and white 3 (5867) or water 1 (5918) for safety; black and white 8 (5742) for alignment. See `8-black-and-white.jpg`, `9-water.jpg`
 - [ ] Social share image (the photo that shows when someone shares the site on Facebook or Messages)
 
 ## 3. Pages still to build
