@@ -7,6 +7,7 @@ _Last updated: 30 November 2026_
 - [x] Homepage opening image: sunrise photo (6329), Kristie's own crop. Live on iamonewith.com.au
 - [x] New "Meet Kristie" section on the homepage: portrait 6129 (sharper twin of 6121) with a photo of the healing room (6132). Live
 - [x] "My Approach" section renamed **Retreat 2 Connect**, new words, floating photo (5943). Live
+- [x] Service cards: Reiki (6158) and Psychic Readings (6586, no tipi). Live
 
 ---
 
@@ -19,9 +20,7 @@ _Last updated: 30 November 2026_
 
 ## 2. Photos: Kristie to choose
 Option sheets are in `photo-options/` (A = Claude's recommendation).
-- [ ] Service card: Intuitive Reiki (`3-reiki.jpg`)
-- [ ] Service card: Psychic Readings (`4-psychic.jpg`). Note: tipi photos are for Picnic Sessions, so may need indoor options
-- [ ] Service card: Coaching (`5-coaching.jpg`)
+- [ ] Service card: Coaching (`5-coaching.jpg`). Kristie still deciding; stock photo in place for now
 - [ ] About page: photo beside your story (`7-about-story.jpg`)
 - [ ] About page: a photo for each "How I work" section (optional)
 - [ ] Social share image (the photo that shows when someone shares the site on Facebook or Messages)
