@@ -1,0 +1,50 @@
+# i am ONE with: website to-do list
+
+_Last updated: 30 November 2026_
+
+## Done today
+- [x] Professional photos found on the Toshiba drive (originals untouched)
+- [x] Homepage opening image: sunrise photo (6329), Kristie's own crop. Live on iamonewith.com.au
+
+---
+
+## 1. Fix: things that are broken now
+- [ ] **Phone menu.** The top menu doesn't fit on phone screens and runs off the right edge, so links are cut off. Add a tap-to-open (☰) menu.
+- [ ] **"Learn More" buttons** on the 3 service cards go nowhere. Link them to service pages (see section 3), or to Book Now for now.
+- [ ] **"Join the waitlist"** (Events / Retreat) goes nowhere. Decide where it should go (email signup? contact form?).
+- [ ] **Footer links**: Privacy Policy, Terms of Service and Cancellation Policy go nowhere. The pages need writing (see section 3).
+- [ ] **"We" vs "I"**: the homepage still says "What We Offer" and "Explore Our Offerings". Change these to Kristie's voice ("I").
+
+## 2. Photos: Kristie to choose
+Option sheets are in `photo-options/` (A = Claude's recommendation).
+- [ ] Service card: Intuitive Reiki (`3-reiki.jpg`)
+- [ ] Service card: Psychic Readings (`4-psychic.jpg`)
+- [ ] Service card: Coaching (`5-coaching.jpg`)
+- [ ] "Disconnect to reconnect" panel (`6-disconnect.jpg`)
+- [ ] About page: photo beside your story (`7-about-story.jpg`)
+- [ ] About page: a photo for each "How I work" section (optional)
+- [ ] New "Meet Kristie" section on the homepage? Yes or no (`2-meet-kristie.jpg`)
+- [ ] Social share image (the photo that shows when someone shares the site on Facebook or Messages)
+
+## 3. Pages still to build
+- [ ] Service pages: Intuitive Reiki, Psychic Readings, Coaching (each with Book Now)
+- [ ] Contact page
+- [ ] Privacy Policy, Terms, Cancellation Policy
+- [ ] "What does i am ONE with mean?" section (being the energy, not the mask; "we are one")
+- [ ] Shop: show angel card magnets and stickers on the site, linking to Etsy
+- [ ] Blog / YouTube hub (Watch & Expand exists; grow it)
+
+## 4. Info needed from Kristie
+- [ ] Legal business name and ABN (for the legal pages)
+- [ ] Cancellation and refund rules for sessions
+- [ ] Contact phone number: show it publicly or not?
+- [ ] Email list platform (for the waitlist and newsletter)
+- [ ] Coaching program details (length, format, price)
+- [ ] How long you've been practising
+- [ ] Photo credit: photographer's name, if you'd like to credit them
+
+## 5. Etsy shop (from earlier sessions; check what's already done)
+- [ ] Shop icon (round logo)
+- [ ] Assign listings to the Magnets and Stickers sections
+- [ ] Order samples before promoting
+- [ ] Add social links in Etsy shop settings
