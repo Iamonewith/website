@@ -10,11 +10,13 @@ _Last updated: 30 November 2026_
 - [x] Service cards: Reiki (6158), Psychic Readings (6586, no tipi), Coaching (6344). Live
 - [x] About page: photo 6604 beside Kristie's story (stays in view while scrolling on computers). Live
 - [x] Phone menu fixed: ☰ menu on phones/tablets, Book Now always visible; one shared menu on all 4 pages. Live
+- [x] Service card links: Reiki and Psychic → Acuity booking; Coaching → email enquiry. Live
 
 ---
 
 ## 1. Fix: things that are broken now
-- [ ] **"Learn More" buttons** on the 3 service cards go nowhere. Link them to service pages (see section 3), or to Book Now for now.
+- [ ] **Service cards sit to the left** on computers (layout built for 4 cards, only 3 now). Centre them.
+- [ ] **Booking links straight to each service** (Acuity can link to just Reiki or just readings; confirm the link from Acuity settings).
 - [ ] **"Join the waitlist"** (Events / Retreat) goes nowhere. Decide where it should go (email signup? contact form?).
 - [ ] **Footer links**: Privacy Policy, Terms of Service and Cancellation Policy go nowhere. The pages need writing (see section 3).
 - [ ] **"We" vs "I"**: the homepage still says "What We Offer" and "Explore Our Offerings". Change these to Kristie's voice ("I").
