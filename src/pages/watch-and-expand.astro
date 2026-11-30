@@ -1,4 +1,5 @@
 ---
+import Nav from '../components/Nav.astro';
 ---
 
 <html lang="en">
@@ -255,18 +256,7 @@
       Retreat 2 Connect — Coming Soon
     </div>
 
-    <nav>
-      <a href="/" class="nav-logo">
-        <img src="/logo.png" alt="i am ONE with" />
-      </a>
-      <ul class="nav-links">
-        <li><a href="/">Home</a></li>
-        <li><a href="/draw-your-card">Daily Angel Number</a></li>
-        <li><a href="/watch-and-expand" style="color: var(--teal);">Watch & Expand</a></li>
-        <li><a href="/#services">Services</a></li>
-        <li><a href="https://app.acuityscheduling.com/schedule/4762ed80" target="_blank" class="nav-cta">Book Now</a></li>
-      </ul>
-    </nav>
+    <Nav active="watch" />
 
     <!-- PAGE HERO -->
     <section class="page-hero">

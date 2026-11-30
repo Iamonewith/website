@@ -1,4 +1,5 @@
 ---
+import Nav from '../components/Nav.astro';
 ---
 
 <html lang="en">
@@ -454,21 +455,7 @@
     </div>
 
     <!-- NAV -->
-    <nav>
-      <div class="nav-logo">
-        <a href="/"><img src="/logo.png" alt="i am ONE with" /></a>
-      </div>
-      <ul class="nav-links">
-        <li><a href="/">Home</a></li>
-        <li><a href="/about" class="active">About</a></li>
-        <li><a href="/draw-your-card">Daily Angel Number</a></li>
-        <li><a href="/#services">Services</a></li>
-        <li><a href="/#events">Events</a></li>
-        <li><a href="/watch-and-expand">Watch & Expand</a></li>
-        <li><a href="https://iamonewith.etsy.com" target="_blank" rel="noopener">Shop</a></li>
-        <li><a href="https://app.acuityscheduling.com/schedule/4762ed80" target="_blank" rel="noopener" class="nav-cta">Book Now</a></li>
-      </ul>
-    </nav>
+    <Nav active="about" />
 
     <!-- PAGE HERO -->
     <section class="page-hero">

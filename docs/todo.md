@@ -9,11 +9,11 @@ _Last updated: 30 November 2026_
 - [x] "My Approach" section renamed **Retreat 2 Connect**, new words, floating photo (5943). Live
 - [x] Service cards: Reiki (6158), Psychic Readings (6586, no tipi), Coaching (6344). Live
 - [x] About page: photo 6604 beside Kristie's story (stays in view while scrolling on computers). Live
+- [x] Phone menu fixed: ☰ menu on phones/tablets, Book Now always visible; one shared menu on all 4 pages. Live
 
 ---
 
 ## 1. Fix: things that are broken now
-- [ ] **Phone menu.** The top menu doesn't fit on phone screens and runs off the right edge, so links are cut off. Add a tap-to-open (☰) menu.
 - [ ] **"Learn More" buttons** on the 3 service cards go nowhere. Link them to service pages (see section 3), or to Book Now for now.
 - [ ] **"Join the waitlist"** (Events / Retreat) goes nowhere. Decide where it should go (email signup? contact form?).
 - [ ] **Footer links**: Privacy Policy, Terms of Service and Cancellation Policy go nowhere. The pages need writing (see section 3).

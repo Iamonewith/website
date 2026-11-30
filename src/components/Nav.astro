@@ -1,0 +1,182 @@
+---
+// Shared site menu. On wide screens the links sit in a row; on phones and
+// tablets they fold behind a ☰ button, with Book Now always visible.
+interface Props {
+  active?: 'home' | 'about' | 'angel' | 'watch';
+}
+const { active } = Astro.props;
+const BOOK_URL = 'https://app.acuityscheduling.com/schedule/4762ed80';
+
+const links = [
+  { href: '/', label: 'Home', key: 'home' },
+  { href: '/about', label: 'About', key: 'about' },
+  { href: '/draw-your-card', label: 'Daily Angel Number', key: 'angel' },
+  { href: '/#services', label: 'Services' },
+  { href: '/#events', label: 'Events' },
+  { href: '/watch-and-expand', label: 'Watch & Expand', key: 'watch' },
+  { href: 'https://iamonewith.etsy.com', label: 'Shop', external: true },
+  { href: 'mailto:contact@iamonewith.com.au', label: 'Contact' },
+];
+---
+
+<nav class="site-nav" aria-label="Main menu">
+  <a href="/" class="logo"><img src="/logo.png" alt="i am ONE with — home" /></a>
+
+  <ul class="links" id="site-menu">
+    {links.map((l) => (
+      <li>
+        <a
+          href={l.href}
+          class={l.key && l.key === active ? 'active' : undefined}
+          aria-current={l.key && l.key === active ? 'page' : undefined}
+          target={l.external ? '_blank' : undefined}
+          rel={l.external ? 'noopener' : undefined}
+        >{l.label}</a>
+      </li>
+    ))}
+  </ul>
+
+  <div class="actions">
+    <a href={BOOK_URL} target="_blank" rel="noopener" class="book">Book Now</a>
+    <button class="toggle" type="button" aria-controls="site-menu" aria-expanded="false" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('.site-nav');
+  const btn = nav?.querySelector<HTMLButtonElement>('.toggle');
+  if (nav && btn) {
+    const setOpen = (open: boolean) => {
+      nav.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+    btn.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+    nav.querySelectorAll('.links a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+  }
+</script>
+
+<style>
+  .site-nav {
+    --n-navy: var(--navy, #1a3a5c);
+    --n-teal: var(--teal, #3d9e96);
+    --n-border: var(--border, #e4e0da);
+    --n-cream: var(--cream, #f7f6f4);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #fff;
+    border-bottom: 1px solid var(--n-border);
+    padding: 0 1.5rem;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-family: var(--body, 'Inter', system-ui, sans-serif);
+  }
+  .site-nav a { text-decoration: none; }
+  .logo { flex-shrink: 0; display: flex; align-items: center; }
+  .logo img { display: block; height: 56px; width: auto; max-width: 180px; object-fit: contain; }
+
+  .links {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    margin-left: auto;
+  }
+  .links li { display: flex; align-items: center; }
+  .links a {
+    padding: 0 0.65rem;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--n-navy);
+    white-space: nowrap;
+    transition: color 0.2s;
+  }
+  .links a:hover, .links a.active { color: var(--n-teal); }
+
+  .actions { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
+  .book {
+    background: var(--n-teal);
+    color: #fff;
+    padding: 0.55rem 1.5rem;
+    border-radius: 2px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+  .book:hover { background: var(--n-navy); }
+
+  .toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+  }
+  .toggle span {
+    position: absolute;
+    left: 11px;
+    width: 22px;
+    height: 2px;
+    background: var(--n-navy);
+    border-radius: 1px;
+    transition: transform 0.25s, opacity 0.2s;
+  }
+  .toggle span:nth-child(1) { top: 15px; }
+  .toggle span:nth-child(2) { top: 21px; }
+  .toggle span:nth-child(3) { top: 27px; }
+  .site-nav.open .toggle span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .site-nav.open .toggle span:nth-child(2) { opacity: 0; }
+  .site-nav.open .toggle span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  /* Phones and tablets: fold the links behind the ☰ button */
+  @media (max-width: 1100px) {
+    .toggle { display: block; }
+    .links {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      height: auto;
+      flex-direction: column;
+      background: #fff;
+      border-bottom: 1px solid var(--n-border);
+      box-shadow: 0 12px 24px rgba(26, 58, 92, 0.08);
+      max-height: calc(100vh - 72px);
+      overflow-y: auto;
+    }
+    .site-nav.open .links { display: flex; }
+    .links li { display: block; border-top: 1px solid var(--n-border); }
+    .links a {
+      height: auto;
+      padding: 1rem 1.5rem;
+      font-size: 0.85rem;
+    }
+    .links a:hover { background: var(--n-cream); }
+  }
+  @media (max-width: 420px) {
+    .site-nav { padding: 0 0.75rem 0 1rem; gap: 0.5rem; }
+    .logo img { height: 44px; max-width: 140px; }
+    .book { padding: 0.5rem 0.9rem; font-size: 0.7rem; }
+    .actions { gap: 0.25rem; }
+  }
+</style>
