@@ -5,6 +5,7 @@ _Last updated: 30 November 2026_
 ## Done today
 - [x] Professional photos found on the Toshiba drive (originals untouched)
 - [x] Homepage opening image: sunrise photo (6329), Kristie's own crop. Live on iamonewith.com.au
+- [x] New "Meet Kristie" section on the homepage: portrait 6129 (sharper twin of 6121) with a photo of the healing room (6132). Live
 
 ---
 
@@ -23,7 +24,6 @@ Option sheets are in `photo-options/` (A = Claude's recommendation).
 - [ ] "Disconnect to reconnect" panel (`6-disconnect.jpg`)
 - [ ] About page: photo beside your story (`7-about-story.jpg`)
 - [ ] About page: a photo for each "How I work" section (optional)
-- [ ] New "Meet Kristie" section on the homepage? Yes or no (`2-meet-kristie.jpg`)
 - [ ] Social share image (the photo that shows when someone shares the site on Facebook or Messages)
 
 ## 3. Pages still to build

@@ -379,6 +379,58 @@
       .service-link:hover { gap: 0.8rem; color: var(--navy); }
       .service-link::after { content: '→'; }
 
+      /* ── MEET KRISTIE ─────────────────────────────────────── */
+      .meet {
+        background: var(--white);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(3rem, 6vw, 6rem);
+        align-items: center;
+        padding: clamp(4rem, 9vw, 7rem) clamp(1.5rem, 6vw, 6rem);
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .meet-photos {
+        position: relative;
+        padding-bottom: 18%;
+        padding-right: 14%;
+      }
+      .meet-portrait {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        border-radius: 3px;
+      }
+      .meet-space {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 55%;
+        margin: 0;
+        border: 6px solid var(--white);
+        border-radius: 3px;
+        box-shadow: 0 12px 40px rgba(26,58,92,0.15);
+        overflow: hidden;
+      }
+      .meet-space img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+      .meet-text { display: flex; flex-direction: column; gap: 1.1rem; }
+      .meet-text h2 {
+        font-family: var(--display);
+        font-size: clamp(2.2rem, 4vw, 3.2rem);
+        font-weight: 300;
+        color: var(--navy);
+        line-height: 1.15;
+      }
+      .meet-text h2 em { color: var(--teal); font-style: italic; }
+      .meet-text p { color: var(--muted); line-height: 1.85; font-weight: 300; }
+      .meet-btn { background: var(--navy); color: #fff; align-self: flex-start; margin-top: 0.5rem; }
+      @media (max-width: 768px) {
+        .meet { grid-template-columns: 1fr; }
+        .meet-photos { max-width: 440px; width: 100%; margin: 0 auto; }
+      }
+
       /* ── SPLIT FEATURE ────────────────────────────────────── */
       .feature-split {
         background: var(--cream);
@@ -928,6 +980,23 @@
         </div>
 
 
+      </div>
+    </section>
+
+    <!-- MEET KRISTIE -->
+    <section class="meet">
+      <div class="meet-photos">
+        <img class="meet-portrait" src="/images/kristie/meet-kristie.jpg" alt="Kristie Lea smiling softly" width="1000" height="1250" loading="lazy" />
+        <figure class="meet-space">
+          <img src="/images/kristie/healing-space.jpg" alt="Kristie's healing space, with plants, a sun blanket on the healing bed and her oils table" width="1200" height="800" loading="lazy" />
+        </figure>
+      </div>
+      <div class="meet-text">
+        <div class="eyebrow">Healer · Intuitive reader</div>
+        <h2>Meet <em>Kristie Lea</em></h2>
+        <p>I work with people who feel disconnected, lost, or like something important is missing. My role isn't to fix you — it's to walk beside you as you remember who you already are.</p>
+        <p>You have one job when you come to Earth: to parent your own soul. If your cup is full, love overflows naturally.</p>
+        <a href="/about" class="btn meet-btn">Read my story</a>
       </div>
     </section>
 
