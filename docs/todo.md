@@ -8,7 +8,7 @@ _Last updated: 30 November 2026_
 - [x] New "Meet Kristie" section on the homepage: portrait 6129 (sharper twin of 6121) with a photo of the healing room (6132). Live
 - [x] "My Approach" section renamed **Retreat 2 Connect**, new words, floating photo (5943). Live
 - [x] Service cards: Reiki (6158), Psychic Readings (6586, no tipi), Coaching (6344). Live
-- [x] About page: photo 6604 beside Kristie's story (stays in view while scrolling on computers). Live
+- [x] About page: photo 6612 beside Kristie's story (replaced 6604: eyebrows edited too dark) (stays in view while scrolling on computers). Live
 - [x] Phone menu fixed: ☰ menu on phones/tablets, Book Now always visible; one shared menu on all 4 pages. Live
 - [x] Service card links: Reiki and Psychic → Acuity booking; Coaching → email enquiry. Live
 - [x] Service cards centred (3 across on computers, one column on tablets/phones). Live
