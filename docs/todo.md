@@ -12,6 +12,7 @@ _Last updated: 30 November 2026_
 - [x] Phone menu fixed: ☰ menu on phones/tablets, Book Now always visible; one shared menu on all 4 pages. Live
 - [x] Service card links: Reiki and Psychic → Acuity booking; Coaching → email enquiry. Live
 - [x] Service cards centred (3 across on computers, one column on tablets/phones). Live
+- [x] Homepage wording in Kristie's voice: "What I Offer", "Explore My Offerings", "I help restore", "My events". Live
 
 ---
 
@@ -19,7 +20,6 @@ _Last updated: 30 November 2026_
 - [ ] **Booking links straight to each service** (Acuity can link to just Reiki or just readings; confirm the link from Acuity settings).
 - [ ] **"Join the waitlist"** (Events / Retreat) goes nowhere. Decide where it should go (email signup? contact form?).
 - [ ] **Footer links**: Privacy Policy, Terms of Service and Cancellation Policy go nowhere. The pages need writing (see section 3).
-- [ ] **"We" vs "I"**: the homepage still says "What We Offer" and "Explore Our Offerings". Change these to Kristie's voice ("I").
 
 ## 2. Photos: Kristie to choose
 Option sheets are in `photo-options/` (A = Claude's recommendation).
